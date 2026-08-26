@@ -67,7 +67,7 @@ select{border:1.5px solid var(--line);border-radius:10px;padding:9px;font-size:1
 .a-map{background:var(--ivory);color:var(--navy);border:1.5px solid var(--line)}
 .unverified{font-size:11px;color:#b06000;margin-top:4px}
 .verified{font-size:11px;color:var(--green);margin-top:4px}
-/* 路線總表 */
+
 .browse-head{display:flex;align-items:center;gap:8px}
 #routeTable{margin-top:12px;display:none}
 .rhead,.rrow{display:grid;grid-template-columns:34px 1fr 52px 52px;gap:8px;align-items:center;padding:9px 2px;border-top:1px dashed var(--line);font-size:13.5px}
@@ -1051,14 +1051,36 @@ async function calibrateAll(){
 }
 if(!/jsdom/i.test(navigator.userAgent))setTimeout(()=>{calibrateAll().catch(()=>{});},8000);
 
+let routeLine=null;
+function drawRoutePath(r){
+  if(!map)return;
+  try{
+    stopMarkers.forEach(m=>map.removeLayer(m));stopMarkers=[];
+    if(userMarker){map.removeLayer(userMarker);userMarker=null;}
+    if(routeLine){map.removeLayer(routeLine);routeLine=null;}
+    const rows=STOPS.filter(s=>s[1]===r);
+    if(!rows.length)return;
+    const pts=rows.map(s=>[s[7],s[8]]);
+    routeLine=L.polyline(pts,{color:"#b02a25",weight:3,dashArray:"7 7",opacity:.85}).addTo(map);
+    rows.forEach((s,i)=>{
+      const m=L.marker([s[7],s[8]],{icon:pin(i===0?"#2e7d4f":(i===rows.length-1?"#b02a25":"#1b2a4a"),(i+1<10?"0"+(i+1):i+1)+". "+s[2],true)})
+        .addTo(map).bindPopup("<b>路線 "+esc(r)+"（"+(i+1<10?"0"+(i+1):i+1)+"）"+esc(s[2])+"</b><br>"+esc(s[3])+"<br>早 "+esc(s[5])+"／放學 "+esc(s[6]));
+      stopMarkers.push(m);
+    });
+    map.fitBounds(pts,{padding:[34,34]});
+    const tip=document.getElementById("maptip");
+    if(tip)tip.innerHTML="🚌 <b>路線 "+esc(r)+" 走向</b>：綠=起點 → 紅=終點（虛線為站序示意，非實際行車路徑）· <b>等車請站在校車行進方向右側的站牌位置</b>";
+  }catch(e){}
+}
 /* 路線總表 */
 $("browseRoute").addEventListener("change",()=>{
   const r=$("browseRoute").value,box=$("routeTable");
-  if(r)showRouteInfo(r);
+  if(r){showRouteInfo(r);drawRoutePath(r);}
   if(!r){box.style.display="none";box.innerHTML="";return;}
   const rows=STOPS.filter(s=>s[1]===r);
   box.innerHTML=
     "<div class='rhead'><span>#</span><span>站點（點地址看路線）</span><span>🌅發車</span><span>🌇放學</span></div>"+
+    "<div style='font-size:12.5px;color:#8a3a3a;padding:6px 2px;border-bottom:1px dashed #e8e4d8'>🚌 校車依 <b>01→"+(rows.length<10?"0"+rows.length:rows.length)+" 站序</b>行駛（走向已畫在上方地圖）；<b>等車請站在校車行進方向右側</b>、認明站牌位置，首次搭乘請提早到場確認。</div>"+
     rows.map((s,i)=>{
       const g=anyMapUrl(s[0],s[4],s[7],s[8]);
       return "<div class='rrow'><span class='rnum'>"+(i+1<10?"0"+(i+1):i+1)+"</span>"+
