@@ -85,6 +85,14 @@ select{border:1.5px solid var(--line);border-radius:10px;padding:9px;font-size:1
 .notice .upd{display:inline-block;background:var(--bus-yellow-soft);border-radius:6px;padding:1px 8px;font-size:11.5px;color:var(--navy);font-weight:700}
 #routeInfo{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.6;background:var(--ivory);border-radius:8px;padding:7px 10px;border:1px solid var(--line)}
 #routeInfo b{color:var(--navy)}
+.adjnote{background:#fff4f2;border:2px solid #d9534f;border-radius:14px;margin-top:12px;overflow:hidden}
+.adjnote summary{cursor:pointer;padding:12px 14px;font-size:15px;font-weight:800;color:#b02a25;list-style:none}
+.adjnote summary::-webkit-details-marker{display:none}
+.adjnote .adjbody{padding:0 14px 12px;font-size:13.5px;line-height:1.8}
+.adjnote .adjrow{display:flex;align-items:center;gap:6px;padding:5px 0;border-top:1px dashed #e8c2c0}
+.adjnote .adjrow b{color:#b02a25}
+.adjnote .arr{color:#b02a25;font-weight:800}
+.adjnote .star{background:#fff;border:1px solid #e8c2c0;border-radius:10px;padding:8px 10px;margin:8px 0}
 #backtop{display:none;position:fixed;right:14px;bottom:18px;z-index:999;background:var(--navy);color:var(--gold);border:none;border-radius:999px;padding:12px 16px;font-size:14px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
 .manbtn{display:block;width:100%;margin:10px 0 0;padding:10px;background:#fff;border:1.5px solid var(--navy);color:var(--navy);border-radius:12px;font-size:15px;font-weight:700;cursor:pointer}
 #manual{display:none;position:fixed;inset:0;background:var(--bg);z-index:9999;overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -122,7 +130,30 @@ footer p{margin:2px 0;padding-left:1em;text-indent:-1em}
     本站由「<b>衛了孩子</b>」與「<b>衛了孩子之爸媽愛的543</b>」管理群製作，<b>非學校官方網站，僅供參考</b>。
     內容可能尚未即時更新，請再跟學校多方比對確認。<span class="upd">適用學期：<b>115 學年度第 1 學期（115-1)</b> · 依 <b>115.08.24 版</b>公告 · 更新日期 2026/08/25</span>
   </div>
-  <button class="manbtn" onclick="document.getElementById('manual').style.display='block';try{window.scrollTo(0,0)}catch(e){}">📖 操作手冊|第一次使用請點我</button>
+  <details class="adjnote" open>
+  <summary>🔔 校車路線調整對照(學校公告・115.08.31 開學起實施)點此收合</summary>
+  <div class="adjbody">
+    <div class="star">★ <b>上學搭車地點相同,乘車地點不變</b>,更改的是<b>路線號碼</b><br>★ <b>放學</b>時要記得<b>新的車號</b>,避免搭錯車</div>
+    <div class="adjrow"><span>05線(05) 東興×大墩10街口</span><span class="arr">➜</span><b>07線(05)</b></div>
+    <div class="adjrow"><span>08線(06) 松竹×興安路口</span><span class="arr">➜</span><b>35線(09)</b></div>
+    <div class="adjrow"><span>19線(01) 五權西×向心路口</span><span class="arr">➜</span><b>09線(04)</b><span>(悟饕向心店上車)</span></div>
+    <div class="adjrow"><span>17線(01) 黎明×大墩12街口</span><span class="arr">➜</span><b>31線(07)</b></div>
+    <div class="adjrow"><span>31線(07) 黎明×向上路口</span><span class="arr">➜</span><b>17線(01)</b></div>
+    <div class="adjrow"><span>23線(02) 河南×大墩11街口</span><span class="arr">➜</span><b>25線(01)</b><span>(統盈水果行)</span></div>
+    <div class="adjrow"><span>23線(03) 河南×公益路口</span><span class="arr">➜</span><b>25線(02)</b><span>(摩斯漢堡)</span></div>
+    <div class="adjrow"><span>23線(04) 河南×智惠街口</span><span class="arr">➜</span><b>27線(04)</b><span>(蕭景升眼科)</span></div>
+    <div class="adjrow"><span>25線(01) 惠中×大業路口</span><span class="arr">➜</span><b>23線(02)</b></div>
+    <div class="adjrow"><span>25線(03) 河南×市政北2路口</span><span class="arr">➜</span><b>23線(03)</b></div>
+    <div class="adjrow"><span>32線(08) 樂業×東英路口</span><span class="arr">➜</span><b>36線(05)</b></div>
+    <div class="adjrow"><span>36線(05) 建成×樂業路口</span><span class="arr">➜</span><b>32線(08)</b><span>(公車站牌)</span></div>
+    <div class="adjrow"><span>36線(06) 文心×昌平路口</span><span class="arr">➜</span><b>32線(10)</b></div>
+    <div class="adjrow"><span>46線(04) 中山×瑞隆地板站</span><span class="arr">➜</span><b>47線(03)</b></div>
+    <div class="adjrow"><span>47線(04) 中山×頭張國小站</span><span class="arr">➜</span><b>46線(04)</b></div>
+    <div style="margin-top:8px;color:#8a3a3a">本站查詢結果已依<b>新路線號碼</b>顯示;調整前(8/31 前)搭乘請依原車號。</div>
+  </div>
+</details>
+
+<button class="manbtn" onclick="document.getElementById('manual').style.display='block';try{window.scrollTo(0,0)}catch(e){}">📖 操作手冊|第一次使用請點我</button>
 
   <div class="card">
     <label>住家地址（建議含區名，例：台中市北屯區崇德路二段100號）</label>
